@@ -1,334 +1,349 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lisa Hefele | Research Portfolio</title>
-  <style>
-    :root {
-      --bg: #ffffff;
-      --surface: #fafafa;
-      --ink: #1c1c1c;
-      --ink-muted: #66666a;
-      --hairline: #e2e2e4;
-      --accent: #1f3a5f;
-      --accent-soft: #eef2f6;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    h1, h2, h3 {
-      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
-      font-weight: 400;
-      color: var(--ink);
-      text-wrap: balance;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-    .skip-link {
-      position: absolute; left: -999px; top: 0;
-      background: var(--accent); color: #fff; padding: 0.5rem 1rem; z-index: 100;
-    }
-    .skip-link:focus { left: 1rem; top: 1rem; }
-
-    .banner {
-      position: relative;
-      width: 100%;
-      height: clamp(140px, 22vw, 300px);
-      overflow: hidden;
-    }
-    .banner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: grayscale(55%) contrast(1.05) brightness(0.97);
-    }
-    .banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 45%, var(--bg) 100%);
-    }
-
-    nav.top {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: saturate(180%) blur(8px);
-      border-bottom: 1px solid var(--hairline);
-    }
-    nav.top .inner {
-      max-width: 760px; margin: 0 auto; padding: 0 1.5rem;
-      display: flex; align-items: center; justify-content: space-between;
-      height: 3.25rem;
-      gap: 1rem;
-    }
-    nav.top .brand {
-      font-family: Georgia, "Iowan Old Style", serif;
-      font-size: 1rem;
-      color: var(--ink);
-    }
-    nav.top ul {
-      list-style: none; margin: 0; padding: 0;
-      display: flex; gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-    nav.top a {
-      color: var(--ink-muted);
-      font-size: 0.72rem;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-    }
-    nav.top a:hover { color: var(--accent); text-decoration: none; }
-
-    header.hero {
-      max-width: 760px; margin: 0 auto;
-      padding: 3rem 1.5rem 3rem;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 2rem;
-      align-items: center;
-    }
-    header.hero img.avatar {
-      width: 108px; height: 108px;
-      border-radius: 50%;
-      object-fit: cover;
-      filter: grayscale(15%);
-    }
-    header.hero h1 {
-      font-size: clamp(1.9rem, 4vw, 2.6rem);
-      margin: 0 0 0.4rem;
-    }
-    header.hero .tagline {
-      color: var(--ink-muted);
-      font-size: 1.05rem;
-      margin: 0 0 0.9rem;
-      max-width: 46ch;
-    }
-    header.hero .links {
-      display: flex; gap: 1.25rem; flex-wrap: wrap;
-    }
-    header.hero .links a {
-      font-size: 0.8rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--accent);
-      border-bottom: 1px solid transparent;
-    }
-    header.hero .links a:hover { border-color: var(--accent); text-decoration: none; }
-
-    main { max-width: 760px; margin: 0 auto; padding: 0 1.5rem 4rem; }
-
-    section { padding: 3.25rem 0; border-top: 1px solid var(--hairline); }
-    section:first-of-type { border-top: none; }
-
-    .eyebrow {
-      display: block;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.6rem;
-    }
-    section h2 {
-      font-size: 1.5rem;
-      margin: 0 0 1.1rem;
-    }
-    section p { max-width: 66ch; color: var(--ink); }
-    section p + p { margin-top: 0.9rem; }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.6rem 2rem;
-      list-style: none;
-      margin: 0; padding: 0;
-    }
-    .skills-grid li {
-      padding: 0.55rem 0;
-      border-bottom: 1px solid var(--hairline);
-      font-size: 0.95rem;
-      color: var(--ink);
-    }
-
-    .interests-list {
-      list-style: none; margin: 0; padding: 0;
-      display: grid; gap: 0.7rem;
-    }
-    .interests-list li {
-      position: relative;
-      padding-left: 1.1rem;
-      color: var(--ink);
-    }
-    .interests-list li::before {
-      content: "";
-      position: absolute; left: 0; top: 0.55em;
-      width: 5px; height: 5px;
-      background: var(--accent);
-      border-radius: 50%;
-    }
-
-    .project-list { display: flex; flex-direction: column; }
-    .project-entry {
-      padding: 1.5rem 0;
-      border-bottom: 1px solid var(--hairline);
-      display: grid;
-      grid-template-columns: minmax(0,1fr);
-      gap: 0.35rem;
-    }
-    .project-entry:last-child { border-bottom: none; }
-    .project-entry h3 {
-      font-size: 1.1rem;
-      margin: 0;
-      font-weight: 400;
-    }
-    .project-entry h3 a { color: var(--ink); }
-    .project-entry h3 a:hover { color: var(--accent); }
-    .project-entry p { margin: 0; color: var(--ink-muted); font-size: 0.95rem; }
-
-    .contact-block {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: 4px;
-      padding: 1.5rem;
-    }
-    .contact-block iframe { border: none; width: 100%; display: block; }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1.5rem 3rem;
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-    }
-
-    @media (max-width: 560px) {
-      header.hero { grid-template-columns: 1fr; text-align: left; }
-      nav.top ul { gap: 1rem; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisa Hefele | Epidemiologist</title>
+<meta name="description" content="Lisa Hefele, PhD epidemiologist working on immunization, surveillance and health equity, with more than ten years of research on infectious and vaccine-preventable diseases, largely in Lao PDR.">
+<meta property="og:title" content="Lisa Hefele | Epidemiologist">
+<meta property="og:description" content="Evidence for immunization, surveillance and health equity.">
+<meta property="og:image" content="banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14181F;--body:#4A5260;--muted:#5B6472;--line:#E4E6EA;--soft:#EEF0F2;--accent:#0E6B66;--accent-dark:#0A4F4B;--tint:#E3EFED;--bar:#8DBDB7;--bg:#FBFBFA}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-dark)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+header{border-bottom:1px solid var(--line);background:var(--bg)}
+nav{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
+.brand{font-weight:700;font-size:17px;color:var(--ink);letter-spacing:-.01em}
+.menu{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;font-weight:500}
+.menu a{color:#3E4652}
+.menu a:hover{color:var(--ink)}
+.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding:96px 0 72px}
+.hero-text{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:clamp(40px,6vw,60px);line-height:1.04;font-weight:700;letter-spacing:-.035em}
+.lead{font-size:19px;line-height:1.6;color:var(--body);max-width:600px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#2A303A;color:#fff}
+.hero-img{flex:1 1 340px;min-width:0}
+.hero-img img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stat{background:#fff;padding:28px}
+.stat strong{display:block;font-size:36px;font-weight:700;letter-spacing:-.03em}
+.stat span{display:block;font-size:14px;color:var(--muted);padding-top:6px;line-height:1.5}
+section.block{padding-top:120px;display:flex;flex-direction:column;gap:40px}
+.sec-head{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline;justify-content:space-between}
+h2.sec{font-size:clamp(30px,4vw,40px);font-weight:700;letter-spacing:-.03em}
+h2.sec .num{color:var(--accent);font-size:16px;font-weight:600;letter-spacing:0;vertical-align:middle;padding-right:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.tag{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.card p.desc{font-size:15px;line-height:1.6;color:var(--body);flex-grow:1}
+.role{font-size:13px;line-height:1.5;color:var(--muted);border-top:1px solid var(--soft);padding-top:14px}
+.role b{font-weight:600;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;font-weight:600}
+.status{font-size:14px;font-weight:600;color:var(--muted)}
+.list{border-top:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+.row .type{flex:0 0 160px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.row .title{flex:999 1 400px;min-width:0;font-size:19px;font-weight:600;line-height:1.4;letter-spacing:-.01em}
+.row .meta{flex:0 0 auto;font-size:14px;color:var(--muted)}
+.journey{display:flex;flex-wrap:wrap;gap:48px}
+.journey-main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:32px}
+.job{display:flex;flex-wrap:wrap;gap:6px 24px;padding:22px 0;border-top:1px solid var(--line)}
+.job .when{flex:0 0 120px;font-size:13px;font-weight:600;color:var(--muted)}
+.job .when.now{color:var(--accent)}
+.job .what{flex:999 1 360px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.job .what b{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.job .what span{font-size:15px;color:var(--body);line-height:1.5}
+.job .dates{font-size:14px;color:var(--muted)}
+.journey-side{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:28px;padding-top:80px}
+.label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.side-block{display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:#EEF3F2;color:#1F3B38}
+.intro{display:flex;flex-direction:column;gap:12px;max-width:780px}
+.intro .headline{font-size:24px;font-weight:600;line-height:1.4;letter-spacing:-.015em}
+.intro p:last-child{font-size:16px;line-height:1.6;color:var(--body)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.toggle{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #C9CDD4;background:#fff;color:var(--ink);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.toggle[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.viz{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.bars{flex:999 1 560px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:2px;margin:0;list-style:none}
+.bar-btn{display:flex;align-items:center;gap:16px;width:100%;min-height:34px;padding:4px 10px;border:0;border-radius:8px;background:transparent;cursor:pointer;font-family:inherit;text-align:left;color:var(--ink)}
+.bar-btn:hover{background:#F3F5F6}
+.bar-btn[aria-pressed="true"]{background:var(--tint)}
+.bar-name{flex:0 0 160px;font-size:14px}
+.bar-btn[aria-pressed="true"] .bar-name{font-weight:600}
+.bar-track{flex:1 1 auto;height:12px;background:var(--soft);border-radius:999px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:var(--bar);border-radius:999px;transition:width .3s ease}
+.bar-btn[aria-pressed="true"] .bar-fill{background:var(--accent)}
+.bar-val{flex:0 0 48px;font-size:14px;font-weight:600;text-align:right}
+.panel{flex:1 1 320px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.panel .pname{font-size:24px;font-weight:600;letter-spacing:-.01em}
+.panel .big{font-size:52px;font-weight:700;letter-spacing:-.03em;color:var(--accent)}
+.panel .sub{font-size:14px;color:var(--body)}
+.doses{border-top:1px solid var(--soft);padding-top:8px}
+.dose{display:flex;justify-content:space-between;padding:6px 0;font-size:14px}
+.dose span:first-child{color:var(--body)}
+.dose span:last-child{font-weight:600}
+.snap{font-size:14px;line-height:1.6;border-top:1px solid var(--soft);padding-top:16px}
+.note{font-size:12px;line-height:1.6;color:var(--muted)}
+.contact{margin-top:120px;padding:64px 48px;border-radius:24px;background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between}
+.contact-text{flex:999 1 460px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.contact h2{font-size:clamp(30px,4vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.contact-text p{font-size:17px;line-height:1.6;color:#C5CAD2}
+.contact-actions{flex:1 1 280px;display:flex;flex-direction:column;gap:12px}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:#E9ECEF;color:var(--ink)}
+.contact-links{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;font-size:15px;font-weight:500}
+.contact-links a{color:#9FE0D8}
+.contact-links a:hover{color:#fff}
+footer{padding:40px 0 48px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted)}
+@media (max-width:600px){.wrap{padding:0 20px}.hero{padding:56px 0 48px;gap:36px}.contact{padding:40px 24px}.bar-name{flex-basis:120px;font-size:13px}.bar-btn{gap:10px}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#about-me">Skip to content</a>
+<header>
+<nav class="wrap" aria-label="Main">
+<a href="#top" class="brand">Lisa Hefele</a>
+<div class="menu">
+<a href="#work">Work</a>
+<a href="#policy">Policy &amp; writing</a>
+<a href="#journey">Journey</a>
+<a href="#field">Field notes</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+</header>
 
-  <div class="banner">
-    <img src="banner.jpg" alt="Karst mountains at dusk near Vang Vieng, Laos" />
-  </div>
+<main id="top" class="wrap">
 
-  <nav class="top" aria-label="Section navigation">
-    <div class="inner">
-      <span class="brand">Lisa Hefele</span>
-      <ul>
-        <li><a href="#about-me">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#research-interests">Interests</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact-consultation">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
+<section class="hero">
+<div class="hero-text">
+<p class="eyebrow">Epidemiologist</p>
+<h1>Evidence for immunization, surveillance and health equity.</h1>
+<p class="lead">PhD epidemiologist with more than ten years in infectious disease and vaccine-preventable disease research, largely in Lao PDR and other low- and middle-income settings. I turn incomplete, fragmented health data into decision-ready evidence for health authorities and international partners.</p>
+<div><a href="#work" class="btn btn-dark">View selected work</a></div>
+</div>
+<div class="hero-img">
+<img src="banner.jpg" alt="Karst mountains at dusk near Vang Vieng, Laos">
+</div>
+</section>
 
-  <header class="hero">
-    <img class="avatar" src="https://github.com/lhefele/graph-ai-portfolio-lh/blob/main/saved.png?raw=true" alt="Lisa Hefele" />
-    <div>
-      <h1>Lisa Hefele</h1>
-      <p class="tagline">Epidemiologist working across digital data collection, applied analytics, and open, reproducible research.</p>
-      <div class="links" aria-label="Profiles">
-        <a href="https://linkedin.com/in/lisahefele/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/lhefele" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://orcid.org/0000-0001-5449-9503" target="_blank" rel="noopener">ORCID</a>
-      </div>
-    </div>
-  </header>
+<section class="stats" aria-label="Key figures">
+<div class="stat"><strong>10+</strong><span>years in infectious disease and VPD epidemiology</span></div>
+<div class="stat"><strong>2,000+</strong><span>participants recruited in multiple field studies I led or supervised</span></div>
+<div class="stat"><strong>13,000+</strong><span>participants across the study datasets I have analysed</span></div>
+<div class="stat"><strong>2017–2025</strong><span>field work in Lao PDR, including long-term in-country deployments</span></div>
+<div class="stat"><strong>11+</strong><span>peer-reviewed publications</span></div>
+</section>
 
-  <main>
-    <section id="about-me">
-      <span class="eyebrow">About</span>
-      <h2>About Me</h2>
-      <p>
-        I specialise in planning and conducting epidemiological research, utilising digital data‑collection platforms and applying advanced analytics in R and Stata to generate actionable insights. I am passionate about open science; I share reproducible code on <a href="https://github.com/lhefele" target="_blank" rel="noopener">GitHub</a> and advocate transparent, version-controlled workflows. I also leverage generative AI to accelerate literature reviews, refine code, and build automated workflows. Comfortable in multidisciplinary teams, I focus on translating reliable data into practical improvements for public health.
-      </p>
-    </section>
+<section id="work" class="block">
+<div class="sec-head">
+<h2 class="sec"><span class="num">01</span>Selected work</h2>
+<a href="https://orcid.org/0000-0001-5449-9503" target="_blank" rel="noopener" style="font-size:15px;font-weight:600">All publications on ORCID ↗</a>
+</div>
+<div class="cards">
+<article class="card">
+<p class="tag">Lao PDR · Survey analysis</p>
+<h3>Hepatitis B vaccination in Laos: who is missed?</h3>
+<p class="desc">Survey-weighted analysis of MICS data (2011/12 and 2017) on determinants of birth-dose and routine vaccine uptake.</p>
+<p class="role"><b>My role </b>Lead analyst and first author</p>
+<div class="links"><a href="https://doi.org/10.1016/j.lanwpc.2024.101059" target="_blank" rel="noopener">Read the paper ↗</a></div>
+</article>
+<article class="card">
+<p class="tag">Global · Surveillance dashboard</p>
+<h3>Measles Resurgence Tracker</h3>
+<p class="desc">Interactive dashboard of measles cases and MCV1/MCV2 coverage by country, built on WHO and World Bank data.</p>
+<p class="role"><b>My role </b>Designed and built (R, Shiny)</p>
+<div class="links"><a href="https://lhefele.github.io/measles-resurgence-tracker/" target="_blank" rel="noopener">Open the dashboard ↗</a><a href="https://github.com/lhefele/measles-resurgence-tracker" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+</article>
+<article class="card">
+<p class="tag">Lao PDR · Lancet Regional Health</p>
+<h3>Hepatitis C exposure in Saravan, southern Laos</h3>
+<p class="desc">Identifies risk practices driving hepatitis C exposure in a high-prevalence setting, to guide targeted prevention.</p>
+<p class="role"><b>My role </b>Lead analyst</p>
+<div class="links"><a href="https://www.thelancet.com/journals/lanwpc/article/PIIS2666-6065(22)00247-4/fulltext" target="_blank" rel="noopener">Read the paper ↗</a></div>
+</article>
+<article class="card">
+<p class="tag">Global · Policy report</p>
+<h3>Aid retrenchment, immunization performance and health sovereignty</h3>
+<p class="desc">Global ecological analysis for the Infectious Disease Alliance, with an evidence synthesis on vaccine costs and benefits.</p>
+<p class="role"><b>My role </b>Evidence synthesis</p>
+<p class="status">Submitted</p>
+</article>
+<article class="card">
+<p class="tag">Serosurveillance · Collaboration</p>
+<h3>Antigens for enteric fever serosurveillance</h3>
+<p class="desc">Collaborative study evaluating serological markers for enteric fever surveillance.</p>
+<p class="role"><b>My role </b>First author, lead of data analysis</p>
+<div class="links"><a href="https://pubmed.ncbi.nlm.nih.gov/37403670/" target="_blank" rel="noopener">View on PubMed ↗</a></div>
+</article>
+<article class="card">
+<p class="tag">Global · Burden of disease</p>
+<h3>Global burden of brain disorders</h3>
+<p class="desc">Analysis of GBD 2023 estimates for neurological, mental and substance use disorders across countries, linked to a framework for national policy action.</p>
+<p class="role"><b>My role </b>Epidemiologist, TUM Center for Global Health</p>
+<p class="status">Ongoing</p>
+</article>
+</div>
+</section>
 
-    <section id="skills">
-      <span class="eyebrow">Skills</span>
-      <h2>Research &amp; Technical Skills</h2>
-      <ul class="skills-grid">
-        <li>Epidemiological study design &amp; field coordination</li>
-        <li>Project management &amp; stakeholder engagement</li>
-        <li>Statistical analysis &amp; data visualisation (R, Stata, Python)</li>
-        <li>Digital data collection platforms (REDCap, KoboToolbox)</li>
-        <li>Reproducible research &amp; version control (Git/GitHub)</li>
-        <li>AI‑driven workflows &amp; automation</li>
-      </ul>
-    </section>
+<section id="policy" class="block" style="gap:32px">
+<h2 class="sec"><span class="num">02</span>Policy &amp; writing</h2>
+<div class="list">
+<div class="row"><span class="type">Report</span><span class="title">Aid retrenchment, national immunization performance and health sovereignty</span><span class="meta">Infectious Disease Alliance · Submitted</span></div>
+<div class="row"><span class="type">Donor reports</span><span class="title">Annual project reports for funders (co-author)</span><span class="meta">2016–2025</span></div>
+<div class="row"><span class="type">Scientific reports</span><span class="title">Scientific reports for Institut Pasteur du Laos (co-author)</span><span class="meta">2016–2025</span></div>
+<div class="row"><span class="type">Briefings</span><span class="title">Policy briefings and technical reports for Lao health authorities</span><span class="meta">2017–2025</span></div>
+</div>
+</section>
 
-    <section id="research-interests">
-      <span class="eyebrow">Interests</span>
-      <h2>Research Interests</h2>
-      <ul class="interests-list">
-        <li>Epidemiology &amp; public health</li>
-        <li>Maternal, neonatal, &amp; child health</li>
-        <li>Women's health and reproductive‑rights research</li>
-        <li>Vaccine‑preventable diseases &amp; immunization program evaluation</li>
-        <li>Reproducible analytics pipelines and open science</li>
-        <li>Generative AI applications in public health research</li>
-        <li>Science communication &amp; evidence‑to‑policy translation</li>
-      </ul>
-    </section>
+<section id="journey" class="block journey" style="flex-direction:row">
+<div class="journey-main">
+<h2 class="sec"><span class="num">03</span>Journey</h2>
+<div>
+<div class="job"><span class="when now">Now</span><div class="what"><b>Epidemiologist</b><span>Center for Global Health, Department of Neurology, Technical University of Munich</span></div><span class="dates">2026–</span></div>
+<div class="job"><span class="when now">Now</span><div class="what"><b>Research Consultant &amp; Epidemiologist</b><span>Epiconsulting (PaReCIDS, Infectious Disease Alliance, journal review)</span></div><span class="dates">2025–</span></div>
+<div class="job"><span class="when">Previously</span><div class="what"><b>Postdoctoral Researcher</b><span>Luxembourg Institute of Health, with field work in Lao PDR</span></div><span class="dates">2021–2025</span></div>
+<div class="job"><span class="when">Previously</span><div class="what"><b>Doctoral Researcher</b><span>Luxembourg Institute of Health and Institut Pasteur du Laos</span></div><span class="dates">2016–2020</span></div>
+</div>
+</div>
+<aside class="journey-side">
+<div class="side-block">
+<p class="label">Training</p>
+<p>PhD, Natural Sciences, Saarland University, Germany (2021); hosted by the Luxembourg Institute of Health, Luxembourg, and Institut Pasteur du Laos, Laos<br>Postgraduate Certificate in Epidemiology, LSHTM (2025)<br>MSc Molecular Biosciences, Infectious Diseases</p>
+</div>
+<div class="side-block">
+<p class="label">Methods</p>
+<div class="chips">
+<span class="chip">Study design</span><span class="chip">Survey-weighted analysis (MICS/DHS)</span><span class="chip">Serosurveillance</span><span class="chip">Burden of disease (GBD)</span><span class="chip">Causal inference</span><span class="chip">R and Stata</span><span class="chip">REDCap and KoBoToolbox</span><span class="chip">Policy briefs</span>
+</div>
+</div>
+<div class="side-block">
+<p class="label">Languages</p>
+<p>German (native) · English (C1) · Dutch (B1, progressing to B2) · Italian, French (beginner)</p>
+</div>
+</aside>
+</section>
 
-    <section id="projects">
-      <span class="eyebrow">Projects</span>
-      <h2>Selected Projects</h2>
-      <div class="project-list">
-        <div class="project-entry">
-          <h3><a href="https://lhefele.github.io/measles-resurgence-tracker/" target="_blank" rel="noopener">Measles Resurgence Tracker</a></h3>
-          <p>Interactive dashboard of reported measles cases and MCV1/MCV2 vaccination coverage by country (WHO &amp; World Bank data), built with R Shiny and deployed as a static WebAssembly app. <a href="https://github.com/lhefele/measles-resurgence-tracker" target="_blank" rel="noopener">Code on GitHub</a>.</p>
-        </div>
-        <div class="project-entry">
-          <h3><a href="https://www.thelancet.com/journals/lanwpc/article/PIIS2666-6065(22)00247-4/fulltext" target="_blank" rel="noopener">High exposure to hepatitis C virus in Saravan, southern Laos</a></h3>
-          <p>Identification of several risk practices in a high-prevalence setting using epidemiological tools and community-level data.</p>
-        </div>
-        <div class="project-entry">
-          <h3><a href="https://doi.org/10.1016/j.lanwpc.2024.101059" target="_blank" rel="noopener">Factors associated with hepatitis B vaccination in Laos</a></h3>
-          <p>Analysis of the Multiple Indicator Cluster Surveys (2011/12 and 2017) to identify determinants of hepatitis B vaccination uptake.</p>
-        </div>
-        <div class="project-entry">
-          <h3>Personal Knowledge Management in Research</h3>
-          <p>A hands-on workshop teaching PKM techniques using Obsidian and Zotero to boost academic productivity and knowledge retention.</p>
-        </div>
-        <div class="project-entry">
-          <h3><a href="https://pubmed.ncbi.nlm.nih.gov/37403670/" target="_blank" rel="noopener">The identification of enteric fever-specific antigens for population based serosurveillance</a></h3>
-          <p>Collaborative research project aiming to establish serosurveillance markers for enteric fever through laboratory and population-based approaches.</p>
-        </div>
-      </div>
-    </section>
+<section id="field" class="block">
+<h2 class="sec"><span class="num">04</span>Field notes: Lao PDR</h2>
+<div class="intro">
+<p class="headline">In 2017, hepatitis B birth-dose coverage ranged from 49% in Xaysomboun to 89% in Xayaboury.</p>
+<p>Hepatitis B vaccination coverage among children, by province. Choose a dose, then select a province to see its full vaccination profile.</p>
+</div>
+<div class="toggles" role="group" aria-label="Choose a dose" id="toggles"></div>
+<div class="viz">
+<ul class="bars" id="bars" aria-label="Coverage by province"></ul>
+<aside class="panel" aria-live="polite">
+<p class="label">Selected province</p>
+<p class="pname" id="p-name"></p>
+<div>
+<p class="big" id="p-main"></p>
+<p class="sub" id="p-sub"></p>
+</div>
+<div class="doses" id="p-doses"></div>
+<p class="snap"><b>Snapshot </b><span id="p-snap"></span></p>
+<p class="note">The birth dose is given within 24 hours of birth and is separate from the three-dose pentavalent series, so it can be lower than the first pentavalent dose.</p>
+<p class="note">Source: Lao Social Indicator Survey II (LSIS II, MICS 2017), survey-weighted province estimates. Estimates for provinces with smaller samples are less precise.</p>
+</aside>
+</div>
+</section>
 
-    <section id="contact-consultation">
-      <span class="eyebrow">Contact</span>
-      <h2>Contact for Consultation</h2>
-      <div class="contact-block">
-        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe6Qfu7Hp-tFzOCPB1tv6fbcSsjZeC2aNnIxhPe8XtVhRNgqA/viewform?embedded=true" height="876" title="Consultation contact form">Loading…</iframe>
-      </div>
-    </section>
-  </main>
+<section id="contact" class="contact">
+<div class="contact-text">
+<h2>Working on immunization, surveillance or outbreak data?</h2>
+<p>I would be glad to hear from you. Also available for short-term consultancies through Epiconsulting.</p>
+</div>
+<div class="contact-actions">
+<a href="mailto:epiconsulting.contact@gmail.com" class="btn btn-light">epiconsulting.contact@gmail.com</a>
+<div class="contact-links">
+<a href="https://linkedin.com/in/lisahefele/" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://orcid.org/0000-0001-5449-9503" target="_blank" rel="noopener">ORCID</a>
+<a href="https://github.com/lhefele" target="_blank" rel="noopener">GitHub</a>
+</div>
+</div>
+</section>
 
-  <footer>
-    <p>© <span id="year"></span> Lisa Hefele</p>
-  </footer>
+<footer>
+<span>© 2026 Lisa Hefele</span>
+<a href="#top">Back to top ↑</a>
+</footer>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+</main>
+
+<script>
+(function () {
+  var prov = [
+    ['LA01','Vientiane Capital',82.71,77.32,74.01,70.04],['LA02','Phongsaly',53.91,64.9,52.87,43.19],
+    ['LA03','Luang Namtha',77.19,82.79,82.65,74.04],['LA04','Oudomxay',56.12,40.5,37.9,36.44],
+    ['LA05','Bokeo',70.84,52.84,49.52,42.54],['LA06','Luang Prabang',72.89,67.26,53.86,45.96],
+    ['LA07','Huaphan',62.19,73.89,72.41,67.6],['LA08','Xayaboury',89.18,88.24,83.94,79.28],
+    ['LA09','Xieng Khuang',71.06,76.39,72.8,67.88],['LA10','Vientiane Province',66.67,88.24,83.3,74.86],
+    ['LA11','Bolikhamxay',84.15,94.3,87.17,79.98],['LA12','Khammouane',77.64,87.75,86.17,80.03],
+    ['LA13','Savannakhet',66.42,56.13,51.07,44.22],['LA14','Saravan',71.71,81.86,70.27,61.77],
+    ['LA15','Sekong',64.38,62.65,58.57,57.29],['LA16','Champasack',55.62,70.73,69.11,66.83],
+    ['LA17','Attapeu',63.89,67.29,60.97,42.21],['LA18','Xaysomboun',49.47,42.69,33.57,27.14]
+  ].map(function (a) { return { code: a[0], name: a[1], bd: a[2], d1: a[3], d2: a[4], d3: a[5] }; });
+  var keys = ['bd', 'd1', 'd2', 'd3'];
+  var labels = { bd: 'Birth dose', d1: 'Pentavalent dose 1', d2: 'Pentavalent dose 2', d3: 'Pentavalent dose 3' };
+  var state = { ind: 'bd', sel: 'LA18' };
+  var pc = function (v) { return Math.round(v) + '%'; };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function render() {
+    var tg = $('toggles'); tg.innerHTML = '';
+    keys.forEach(function (k) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'toggle'; b.textContent = labels[k];
+      b.setAttribute('aria-pressed', k === state.ind ? 'true' : 'false');
+      b.addEventListener('click', function () { state.ind = k; render(); });
+      tg.appendChild(b);
+    });
+    var bars = $('bars'); bars.innerHTML = '';
+    prov.slice().sort(function (a, b) { return b[state.ind] - a[state.ind]; }).forEach(function (p) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'bar-btn';
+      b.setAttribute('aria-pressed', p.code === state.sel ? 'true' : 'false');
+      b.setAttribute('aria-label', p.name + ', ' + pc(p[state.ind]));
+      b.innerHTML = '<span class="bar-name"></span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val"></span>';
+      b.querySelector('.bar-name').textContent = p.name;
+      b.querySelector('.bar-fill').style.width = p[state.ind].toFixed(1) + '%';
+      b.querySelector('.bar-val').textContent = pc(p[state.ind]);
+      b.addEventListener('click', function () { state.sel = p.code; render(); });
+      li.appendChild(b); bars.appendChild(li);
+    });
+    var s = prov.filter(function (p) { return p.code === state.sel; })[0];
+    $('p-name').textContent = s.name;
+    $('p-main').textContent = pc(s[state.ind]);
+    $('p-sub').textContent = labels[state.ind] + ' coverage, 2017';
+    var d = $('p-doses'); d.innerHTML = '';
+    keys.forEach(function (k) {
+      var row = document.createElement('div'); row.className = 'dose';
+      var l = document.createElement('span'); l.textContent = labels[k];
+      var v = document.createElement('span'); v.textContent = s[k].toFixed(1) + '%';
+      row.appendChild(l); row.appendChild(v); d.appendChild(row);
+    });
+    $('p-snap').textContent = 'Coverage fell by ' + Math.round(s.d1 - s.d3) +
+      ' percentage points between the first and third pentavalent doses (' + pc(s.d1) + ' to ' + pc(s.d3) + ').';
+  }
+  render();
+})();
+</script>
 </body>
 </html>
